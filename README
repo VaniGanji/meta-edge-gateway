@@ -1,4 +1,4 @@
-# meta-vaniganji
+# meta-edge-gateway
 
 Custom Yocto Project layer for building an embedded Linux image.
 Work in progress: this layer will package my own applications
@@ -17,14 +17,14 @@ Requires a Linux host supported by Yocto (tested on Ubuntu 22.04).
 ```bash
 pip3 install kas
 mkdir yocto && cd yocto
-git clone https://github.com/VaniGanji/meta-vaniganji.git
-kas build meta-vaniganji/kas/vani.yml
+git clone https://github.com/VaniGanji/meta-edge-gateway.git
+kas build meta-edge-gateway/kas/edge-gateway.yml
 ```
 
 ## Run
 
 ```bash
-kas shell meta-vaniganji/kas/vani.yml -c "runqemu qemuarm64 nographic slirp"
+kas shell meta-edge-gateway/kas/edge-gateway.yml -c "runqemu qemuarm64 nographic slirp"
 ```
 
 Log in as `root` (development image, no password).
@@ -33,7 +33,7 @@ Log in as `root` (development image, no password).
 
 ```
 conf/layer.conf     layer configuration
-kas/vani.yml        reproducible build setup
+kas/edge-gateway.yml        reproducible build setup
 recipes-*/          recipes
 ```
 
