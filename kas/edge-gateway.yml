@@ -19,4 +19,5 @@ local_conf_header:
     DL_DIR = "${TOPDIR}/../downloads"
     SSTATE_DIR = "${TOPDIR}/../sstate-cache"
     EXTRA_IMAGE_FEATURES += "debug-tweaks"
-    IMAGE_INSTALL:append = " os-release"
+    IMAGE_INSTALL:append = " os-release hello-gateway"
+    RM_WORK_EXCLUDE += "hello-gateway"
