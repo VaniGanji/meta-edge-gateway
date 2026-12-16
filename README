@@ -1,41 +1,42 @@
-This README file contains information on the contents of the meta-vaniganji layer.
+# meta-vaniganji
 
-Please see the corresponding sections below for details.
+Custom Yocto Project layer for building an embedded Linux image.
+Work in progress: this layer will package my own applications
+(C packet sniffer, Rust capture daemon) with systemd integration and on-target tests.
 
-Dependencies
-============
+## Target
 
-  URI: <first dependency>
-  branch: <branch name>
+- Yocto Project: Scarthgap (5.0 LTS)
+- Machine: `qemuarm64` (QEMU emulation)
+- Build setup: [kas](https://kas.readthedocs.io)
 
-  URI: <second dependency>
-  branch: <branch name>
+## Build
 
-  .
-  .
-  .
+Requires a Linux host supported by Yocto (tested on Ubuntu 22.04).
 
-Patches
-=======
+```bash
+pip3 install kas
+mkdir yocto && cd yocto
+git clone https://github.com/VaniGanji/meta-vaniganji.git
+kas build meta-vaniganji/kas/vani.yml
+```
 
-Please submit any patches against the meta-vaniganji layer to the xxxx mailing list (xxxx@zzzz.org)
-and cc: the maintainer:
+## Run
 
-Maintainer: XXX YYYYYY <xxx.yyyyyy@zzzzz.com>
+```bash
+kas shell meta-vaniganji/kas/vani.yml -c "runqemu qemuarm64 nographic slirp"
+```
 
-Table of Contents
-=================
+Log in as `root` (development image, no password).
 
-  I. Adding the meta-vaniganji layer to your build
- II. Misc
+## Layer structure
 
+```
+conf/layer.conf     layer configuration
+kas/vani.yml        reproducible build setup
+recipes-*/          recipes
+```
 
-I. Adding the meta-vaniganji layer to your build
-=================================================
+## License
 
-Run 'bitbake-layers add-layer meta-vaniganji'
-
-II. Misc
-========
-
---- replace with specific information about the meta-vaniganji layer ---
+MIT, see `COPYING.MIT`.
