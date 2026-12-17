@@ -6,6 +6,8 @@ Work in progress: this layer will also package my own applications
 
 ## Features
 
+- `ethernet-packet-sniffer`: my multithreaded C packet sniffer (libpcap, POSIX threads),
+  fetched from [GitHub](https://github.com/VaniGanji/ethernet-packet-sniffer) at a pinned commit
 - Custom distribution `edge-gateway` based on Poky, using **systemd** as init system
 - Custom image recipe `edge-gateway-image` with a dropbear SSH server
 - `hello-gateway`: C application built from local sources with a cross-compile-friendly Makefile
@@ -34,7 +36,13 @@ kas build meta-edge-gateway/kas/edge-gateway.yml
 kas shell meta-edge-gateway/kas/edge-gateway.yml -c "runqemu tmp/deploy/images/qemuarm64/edge-gateway-image-qemuarm64.rootfs.qemuboot.conf nographic slirp"
 ```
 
-Log in as `root` (development image, no password), then run `hello-gateway`.
+Log in as `root` (development image, no password), then run for example:
+
+```bash
+hello-gateway
+ethernet_packet_sniffer enp0s1
+```
+
 Exit QEMU with `poweroff`.
 
 ## Layer structure

@@ -9,6 +9,7 @@ IMAGE_INSTALL = " \
     ${CORE_IMAGE_EXTRA_INSTALL} \
     os-release \
     hello-gateway \
+    ethernet-packet-sniffer \
 "
 
 IMAGE_FEATURES += "ssh-server-dropbear"
