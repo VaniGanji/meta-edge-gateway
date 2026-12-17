@@ -1,8 +1,15 @@
 # meta-edge-gateway
 
-Custom Yocto Project layer for building an embedded Linux image.
-Work in progress: this layer will package my own applications
+Custom Yocto Project layer for building an embedded Linux image for an edge gateway device.
+Work in progress: this layer will also package my own applications
 (C packet sniffer, Rust capture daemon) with systemd integration and on-target tests.
+
+## Features
+
+- Custom distribution `edge-gateway` based on Poky, using **systemd** as init system
+- Custom image recipe `edge-gateway-image` with a dropbear SSH server
+- `hello-gateway`: C application built from local sources with a cross-compile-friendly Makefile
+- `base-files` bbappend providing a custom `/etc/motd`
 
 ## Target
 
@@ -24,17 +31,21 @@ kas build meta-edge-gateway/kas/edge-gateway.yml
 ## Run
 
 ```bash
-kas shell meta-edge-gateway/kas/edge-gateway.yml -c "runqemu qemuarm64 nographic slirp"
+kas shell meta-edge-gateway/kas/edge-gateway.yml -c "runqemu tmp/deploy/images/qemuarm64/edge-gateway-image-qemuarm64.rootfs.qemuboot.conf nographic slirp"
 ```
 
-Log in as `root` (development image, no password).
+Log in as `root` (development image, no password), then run `hello-gateway`.
+Exit QEMU with `poweroff`.
 
 ## Layer structure
 
 ```
-conf/layer.conf     layer configuration
-kas/edge-gateway.yml        reproducible build setup
-recipes-*/          recipes
+conf/layer.conf                        layer configuration
+conf/distro/edge-gateway.conf          distro policy (systemd)
+kas/edge-gateway.yml                   reproducible build setup
+recipes-apps/hello-gateway/            hello-gateway application recipe
+recipes-core/images/                   image recipe
+recipes-core/base-files/               base-files bbappend (custom motd)
 ```
 
 ## License
