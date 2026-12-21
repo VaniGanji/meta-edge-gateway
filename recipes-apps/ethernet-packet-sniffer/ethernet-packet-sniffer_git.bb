@@ -6,7 +6,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=e0f07cc02cc69e573277cab2c9469652"
 
 SRC_URI = "git://github.com/VaniGanji/ethernet-packet-sniffer.git;protocol=https;branch=main"
-SRCREV = "6b2899956e138f4b23c0739d76a8483a2803518c"
+SRCREV = "d155268eb46f3c1514cd3d27d0ed2150c5f1303d"
 
 PV = "1.0+git"
 
