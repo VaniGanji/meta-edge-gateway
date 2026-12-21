@@ -10,6 +10,7 @@ IMAGE_INSTALL = " \
     os-release \
     hello-gateway \
     ethernet-packet-sniffer \
+    capd \
 "
 
 IMAGE_FEATURES += "ssh-server-dropbear"
