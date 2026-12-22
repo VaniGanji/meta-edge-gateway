@@ -6,6 +6,8 @@ Work in progress: this layer will also package my own applications
 
 ## Features
 
+- `capd`: my Rust packet capture daemon (raw AF_PACKET sockets, epoll, FIFO/Unix-socket control),
+  built with Yocto's cargo class from the same GitHub repo, with all crates fetched offline at pinned versions
 - `ethernet-packet-sniffer`: my multithreaded C packet sniffer (libpcap, POSIX threads),
   fetched from [GitHub](https://github.com/VaniGanji/ethernet-packet-sniffer) at a pinned commit
 - Custom distribution `edge-gateway` based on Poky, using **systemd** as init system
@@ -40,7 +42,11 @@ Log in as `root` (development image, no password), then run for example:
 
 ```bash
 hello-gateway
-ethernet_packet_sniffer enp0s1
+ethernet_packet_sniffer enp0s1      # stop with Ctrl+C
+
+capd &                              # start the capture daemon in the background
+echo status > /tmp/capd.ctl         # ask for the packet count via the FIFO control channel
+kill -TERM %1                       # stop it cleanly
 ```
 
 Exit QEMU with `poweroff`.
@@ -54,6 +60,7 @@ kas/edge-gateway.yml                   reproducible build setup
 recipes-apps/hello-gateway/            hello-gateway application recipe
 recipes-core/images/                   image recipe
 recipes-core/base-files/               base-files bbappend (custom motd)
+recipes-apps/capd/                       capd Rust daemon recipe (cargo, generated crate list)
 ```
 
 ## License
