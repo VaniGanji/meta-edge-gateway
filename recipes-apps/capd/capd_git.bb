@@ -34,4 +34,5 @@ do_install:append() {
            -e 's#^User=.*#User=capd#' \
            ${D}${systemd_system_unitdir}/capd.service
 }
+CARGO_BUILD_FLAGS:append = " --bin capd"
 require ${BPN}-crates.inc
